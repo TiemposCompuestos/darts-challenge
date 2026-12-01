@@ -30,21 +30,7 @@ async function postRun(origin, settings) {
   });
 }
 
-// node:test has no test.failing. This inverts the assertion so the pinned
-// defect passes until the payout fix lands, then turns red.
-function testFailing(name, fn) {
-  test(name, async t => {
-    try {
-      await fn(t);
-    } catch (error) {
-      if (error?.code === "ERR_ASSERTION") return;
-      throw error;
-    }
-    assert.fail(`${name}: expected failure before the payout fix`);
-  });
-}
-
-testFailing("P3 both winners each receive their own stake", async t => {
+test("P3 both winners each receive their own stake", async t => {
   const origin = await startServer(t, { nextThrow: scriptedThrows([5, 10, 15]) });
   const game = await (await postRun(origin, { roundCount: 1, manipulate: false })).json();
   // Assert p1 first so the starter failure names the first wrong balance.
@@ -53,7 +39,7 @@ testFailing("P3 both winners each receive their own stake", async t => {
   assert.equal(p2.balance, 200, `${p2.playerId}: expected 200, got ${p2.balance}`);
 });
 
-testFailing("P6 a both-win round raises the sum by both stakes and credits each its own stake", async t => {
+test("P6 a both-win round raises the sum by both stakes and credits each its own stake", async t => {
   const origin = await startServer(t, { nextThrow: scriptedThrows([5, 10, 15]) });
   const game = await (await postRun(origin, { roundCount: 1, manipulate: false })).json();
   const [p1, p2] = game.rounds[0].players;
@@ -63,7 +49,7 @@ testFailing("P6 a both-win round raises the sum by both stakes and credits each 
     `round sum: expected 400, got ${p1.balance + p2.balance}`);
 });
 
-testFailing("P11 every balance moves by exactly that player's own stake", async t => {
+test("P11 every balance moves by exactly that player's own stake", async t => {
   const origin = await startServer(t, { nextThrow: scriptedThrows([5, 10, 15]) });
   const game = await (await postRun(origin, { roundCount: 1, manipulate: false })).json();
   const opening = [100, 100];
