@@ -13,13 +13,13 @@ To see what the designer saw, run ten rounds with **Manipulate** unchecked. In *
 Use Node.js 24 and a browser. From this directory, start the server with:
 
 ```sh
-node server.js
+npm run build && npm start
 ```
 
 Open `http://127.0.0.1:3000/`. If that port is busy, set the `PORT` environment variable to a free port and open the address printed at startup. To run the smoke tests, use:
 
 ```sh
-node --test
+npm test
 ```
 
 ## Game rules

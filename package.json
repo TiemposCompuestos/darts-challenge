@@ -3,8 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "main": "dist/server.js",
-  "exports": { ".": "./dist/server.js" },
-  "engines": { "node": ">=24" },
+  "exports": {
+    ".": "./dist/server.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
@@ -12,6 +16,7 @@
     "test": "npm run build && node --test"
   },
   "devDependencies": {
+    "@types/node": "^24.19.4",
     "typescript": "^5.7.0"
   }
 }

@@ -3,7 +3,7 @@
 const assert = require("node:assert/strict");
 const { once } = require("node:events");
 const test = require("node:test");
-const { createGameServer } = require("./server.js");
+const { createGameServer } = require("./dist/server.js");
 
 async function startServer(t, options) {
   const server = createGameServer(options);
