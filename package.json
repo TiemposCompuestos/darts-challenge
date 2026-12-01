@@ -1,0 +1,17 @@
+{
+  "name": "casino-darts",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/server.js",
+  "exports": { ".": "./dist/server.js" },
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/server.js",
+    "test": "npm run build && node --test"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
