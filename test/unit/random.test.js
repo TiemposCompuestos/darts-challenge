@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const { createSeededThrow } = require("../../dist/random.js");
 
-test("a seeded throw source replays exactly", () => {
+test("A seeded throw source replays exactly", () => {
   const first = createSeededThrow(42);
   const second = createSeededThrow(42);
   const left = Array.from({ length: 25 }, () => first());
@@ -12,7 +12,7 @@ test("a seeded throw source replays exactly", () => {
   assert.deepEqual(left, right);
 });
 
-test("seeded throws are whole numbers from 1 to 20", () => {
+test("Seeded throws are whole numbers from 1 to 20", () => {
   for (const seed of [0, 1, 42, 99, 4294967295]) {
     const throwOnce = createSeededThrow(seed);
     for (let index = 0; index < 100; index++) {
@@ -23,7 +23,7 @@ test("seeded throws are whole numbers from 1 to 20", () => {
   }
 });
 
-test("different seeds produce different sequences", () => {
+test("Different seeds produce different sequences", () => {
   const first = createSeededThrow(42);
   const second = createSeededThrow(43);
   const left = Array.from({ length: 10 }, () => first());

@@ -30,16 +30,16 @@ async function postRun(origin, settings) {
   });
 }
 
-test("P3 both winners each receive their own stake", async t => {
+test("Both winners each receive their own stake", async t => {
   const origin = await startServer(t, { nextThrow: scriptedThrows([5, 10, 15]) });
   const game = await (await postRun(origin, { roundCount: 1, manipulate: false })).json();
-  // Assert p1 first so the starter failure names the first wrong balance.
+  // Assert first so the starter failure names the first wrong balance.
   const [p1, p2] = game.rounds[0].players;
   assert.equal(p1.balance, 200, `${p1.playerId}: expected 200, got ${p1.balance}`);
   assert.equal(p2.balance, 200, `${p2.playerId}: expected 200, got ${p2.balance}`);
 });
 
-test("P6 a both-win round raises the sum by both stakes and credits each its own stake", async t => {
+test("A both-win round raises the sum by both stakes and credits each its own stake", async t => {
   const origin = await startServer(t, { nextThrow: scriptedThrows([5, 10, 15]) });
   const game = await (await postRun(origin, { roundCount: 1, manipulate: false })).json();
   const [p1, p2] = game.rounds[0].players;
@@ -49,7 +49,7 @@ test("P6 a both-win round raises the sum by both stakes and credits each its own
     `round sum: expected 400, got ${p1.balance + p2.balance}`);
 });
 
-test("P11 every balance moves by exactly that player's own stake", async t => {
+test("Every balance moves by exactly that player's own stake", async t => {
   const origin = await startServer(t, { nextThrow: scriptedThrows([5, 10, 15]) });
   const game = await (await postRun(origin, { roundCount: 1, manipulate: false })).json();
   const opening = [100, 100];

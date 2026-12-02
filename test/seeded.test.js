@@ -11,14 +11,14 @@ async function seededRun(t, seed, settings) {
   return response.json();
 }
 
-test("R1 the same seed replays an ordinary run exactly", async t => {
+test("The same seed replays an ordinary run exactly", async t => {
   const settings = { roundCount: 10, manipulate: false };
   const first = await seededRun(t, 42, settings);
   const second = await seededRun(t, 42, settings);
   assert.deepEqual(first, second);
 });
 
-test("R2 the same seed replays a manipulated run exactly", async t => {
+test("The same seed replays a manipulated run exactly", async t => {
   const settings = { roundCount: 10, manipulate: true };
   const first = await seededRun(t, 42, settings);
   const second = await seededRun(t, 42, settings);
@@ -32,14 +32,14 @@ test("R2 the same seed replays a manipulated run exactly", async t => {
   }
 });
 
-test("R3 different seeds produce different runs", async t => {
+test("Different seeds produce different runs", async t => {
   const settings = { roundCount: 10, manipulate: false };
   const first = await seededRun(t, 42, settings);
   const second = await seededRun(t, 43, settings);
   assert.notDeepEqual(first, second);
 });
 
-test("R4 nextThrow takes precedence over seed", async t => {
+test("nextThrow takes precedence over seed", async t => {
   const origin = await startServer(t, {
     seed: 1,
     nextThrow: scriptedThrows([5, 10, 15]),

@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const { postRun, scriptedThrows, startServer } = require("../support/helpers.js");
 
-test("A1 GET /health returns a small JSON health response", async t => {
+test("GET /health returns a small JSON health response", async t => {
   const origin = await startServer(t);
   const response = await fetch(origin + "/health");
   assert.equal(response.status, 200);
@@ -12,13 +12,13 @@ test("A1 GET /health returns a small JSON health response", async t => {
   assert.deepEqual(await response.json(), { status: "ok" });
 });
 
-test("A2 unknown routes still return 404", async t => {
+test("Unknown routes still return 404", async t => {
   const origin = await startServer(t);
   assert.equal((await fetch(origin + "/missing")).status, 404);
   assert.equal((await fetch(origin + "/health", { method: "POST" })).status, 404);
 });
 
-test("A3 the request logger receives one structured entry per response", async t => {
+test("The request logger receives one structured entry per response", async t => {
   const entries = [];
   const origin = await startServer(t, {
     logger: entry => entries.push(entry),
@@ -45,7 +45,7 @@ test("A3 the request logger receives one structured entry per response", async t
   }
 });
 
-test("A4 logging does not change the response body", async t => {
+test("Logging does not change the response body", async t => {
   const entries = [];
   const origin = await startServer(t, { logger: entry => entries.push(entry) });
   const response = await fetch(origin + "/health");

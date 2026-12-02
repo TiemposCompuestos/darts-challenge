@@ -37,7 +37,7 @@ async function listen(server) {
   return "http://127.0.0.1:" + server.address().port;
 }
 
-test("D1 a successful run is persisted with its request and response", async t => {
+test("A successful run is persisted with its request and response", async t => {
   const databasePath = tempDatabase(t);
   const origin = await startServer(t, {
     databasePath,
@@ -57,7 +57,7 @@ test("D1 a successful run is persisted with its request and response", async t =
   assert.match(rows[0].created_at, /^\d{4}-\d{2}-\d{2}T/);
 });
 
-test("D2 a second run appends another row", async t => {
+test("A second run appends another row", async t => {
   const databasePath = tempDatabase(t);
   const origin = await startServer(t, { databasePath, seed: 42 });
 
@@ -70,7 +70,7 @@ test("D2 a second run appends another row", async t => {
   assert.deepEqual(rows.map(row => row.manipulate), [1, 0]);
 });
 
-test("D3 a rejected request writes no row", async t => {
+test("A rejected request writes no row", async t => {
   const databasePath = tempDatabase(t);
   const origin = await startServer(t, { databasePath, seed: 42 });
 
@@ -79,7 +79,7 @@ test("D3 a rejected request writes no row", async t => {
   assert.equal(readRuns(databasePath).length, 0);
 });
 
-test("D4 completed runs survive a server restart", async t => {
+test("Completed runs survive a server restart", async t => {
   const databasePath = tempDatabase(t);
   const first = createGameServer({ databasePath, seed: 1 });
   const second = createGameServer({ databasePath, seed: 2 });
