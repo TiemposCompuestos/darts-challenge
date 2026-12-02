@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { postRun, scriptedThrows, startServer } = require("./helpers.js");
+const { postRun, scriptedThrows, startServer } = require("../support/helpers.js");
 
 test("S1 stakes follow the quotient-and-remainder plan", async t => {
   const cases = [

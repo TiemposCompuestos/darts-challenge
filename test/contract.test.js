@@ -5,7 +5,7 @@ const { once } = require("node:events");
 const http = require("node:http");
 const test = require("node:test");
 const { createGameServer } = require("../dist/server.js");
-const { postRun, scriptedThrows, startServer } = require("./helpers.js");
+const { postRun, scriptedThrows, startServer } = require("../support/helpers.js");
 
 const twoRoundScript = () => scriptedThrows([10, 20, 9, 15, 15, 16]);
 

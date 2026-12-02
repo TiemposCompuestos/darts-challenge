@@ -10,17 +10,52 @@ To see what the designer saw, run ten rounds with **Manipulate** unchecked. In *
 
 ## Run locally
 
-Use Node.js 24 and a browser. From this directory, start the server with:
+Use Node.js 24 and a browser. From this directory:
 
 ```sh
-npm run build && npm start
+npm install        # once
+npm run build      # compile src/ to dist/
+npm start          # serve on http://127.0.0.1:3000/
+npm run typecheck  # strict type check, no output files
+npm test           # build, then run the full suite
 ```
 
-Open `http://127.0.0.1:3000/`. If that port is busy, set the `PORT` environment variable to a free port and open the address printed at startup. To run the smoke tests, use:
+`npm start` requires a prior build. Open `http://127.0.0.1:3000/`; if that port is busy, set the `PORT` environment variable to a free port and open the address printed at startup.
 
-```sh
-npm test
-```
+## Design
+
+### Project layout
+
+| Path | Responsibility |
+| --- | --- |
+| `src/server.ts` | HTTP factory: `GET /`, `POST /runs`, the round loop and JSON responses |
+| `src/validation.ts` | Parses the request body; returns a `RunConfig` or the single 400 error string |
+| `src/stakes.ts` | `planStakes(openingBalance, roundCount)`: quotient per round, remainder on the last |
+| `src/outcome.ts` | `outcomeAgainst(houseScore, score)`: win only when the score beats the house |
+| `src/settlement.ts` | `settleWager(balance, stake, outcome)`: the only balance arithmetic |
+| `src/history.ts` | `assembleHistory(rounds)`: `{ rounds, finalBalances }` derived from the last round |
+| `src/page.ts` | `renderPage(openingBalances)`: the inline HTML/CSS/JS client |
+| `src/types.ts` | Shared types such as `Round`, `RoundPlayer`, `Outcome` and `RunConfig` |
+
+HTTP characterization tests, the payout regression and the per-module unit tests live in `test/` and `test/unit/`.
+
+### Where settlement lives
+
+`settleWager(balance, stake, outcome)` in `src/settlement.ts` is the only place a balance changes: a win adds the stake, a loss subtracts it, and the returned record carries the same balance. `src/server.ts` validates the request, calls `settleWager` once per player per round and serialises the result; `src/history.ts` derives `finalBalances` from the last round.
+
+Both players start at 100 credits, and a run uses a single stake plan computed once from the opening balance and shared by both players. Non-default rosters are out of scope.
+
+### Worked round
+
+The worked round is the one asserted in `test/payout-regression.test.js`: one round, opening balances of 100 each, and thrown scores of 5 (house), 10 (p1) and 15 (p2).
+
+| Step | Calculation | Balance |
+| --- | --- | --- |
+| Stake plan | `planStakes(100, 1)` → `[100]`; quotient 100, remainder 0 | — |
+| p1 | 10 beats 5 → win → 100 + 100 | 200 |
+| p2 | 15 beats 5 → win → 100 + 100 | 200 |
+
+`finalBalances` is therefore `[{ "playerId": "p1", "balance": 200 }, { "playerId": "p2", "balance": 200 }]`. The starter produced `p1 300, p2 100` because it pooled both winners' stakes onto the first winner.
 
 ## Game rules
 
@@ -53,4 +88,4 @@ Organize the refactor so another engineer can follow it. A monorepo is an option
 
 Invalid input returns HTTP 400 with a JSON object containing a single `error` string, which the client displays.
 
-For repeatable tests, import `createGameServer({ players, nextThrow })` from `./server.js`. Both options are optional. Supply players as an ordered array of `{ playerId, openingBalance }` and ordinary scores with a zero-argument `nextThrow()` function in house-then-player order. The factory returns an HTTP server you can start on a free port and close after the test.
+For repeatable tests, import `createGameServer({ players, nextThrow })` from `./dist/server.js`. Both options are optional. Supply players as an ordered array of `{ playerId, openingBalance }` and ordinary scores with a zero-argument `nextThrow()` function in house-then-player order. The factory returns an HTTP server you can start on a free port and close after the test.

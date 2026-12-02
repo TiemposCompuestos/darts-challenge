@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { postRaw, postRun, startServer } = require("./helpers.js");
+const { postRaw, postRun, startServer } = require("../support/helpers.js");
 
 test("V1 invalid JSON and empty bodies are rejected before any throw", async t => {
   let calls = 0;
