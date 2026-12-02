@@ -1,3 +1,5 @@
+import type { RequestLogger } from "./logging";
+
 export type Outcome = "win" | "loss";
 
 export interface Player {
@@ -13,6 +15,9 @@ export interface FinalBalance {
 export interface GameServerOptions {
   players?: Player[];
   nextThrow?: () => number;
+  seed?: number;
+  databasePath?: string;
+  logger?: RequestLogger;
 }
 
 export interface RoundPlayer {

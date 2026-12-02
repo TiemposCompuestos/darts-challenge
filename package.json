@@ -10,10 +10,11 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/copy-client.js",
     "typecheck": "tsc --noEmit",
     "start": "node dist/server.js",
-    "test": "npm run build && node --test"
+    "lint:client": "node --check src/client/app.js",
+    "test": "npm run build && npm run lint:client && node --test"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",

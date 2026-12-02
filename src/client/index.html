@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casino Darts</title>
+  <style>
+/*__STYLES__*/
+  </style>
+</head>
+<body><main>
+  <h1>Casino Darts</h1>
+  <p class="rules">Each player competes against the casino. Beat the casino’s dart to win your stake. The casino wins ties.</p>
+  <form novalidate>
+    <label>Round count <input id="count" type="number" value="10" step="1"></label>
+    <label><input id="manipulate" type="checkbox"> Manipulate (casino wins)</label>
+    <button type="submit">Run</button>
+  </form>
+  <p id="message" role="alert"></p>
+  <section class="replay" aria-labelledby="board-title">
+    <canvas id="board" width="720" height="720" role="img" aria-label="Dartboard with no throws yet"></canvas>
+    <div>
+      <h2 id="board-title">Dartboard</h2>
+      <nav id="round-picker" aria-label="Dartboard rounds" hidden>
+        <button id="previous-round" type="button">← Previous</button>
+        <span id="round-position" aria-live="polite"></span>
+        <button id="next-round" type="button">Next →</button>
+      </nav>
+      <p id="board-hint">Press Run to see the casino’s dart and each player’s reply.</p>
+      <ul id="throws" aria-live="polite"></ul>
+    </div>
+  </section>
+  <section id="results" aria-label="Run results"></section>
+</main>
+<script>
+/*__APP_JS__*/
+</script>
+</body></html>
