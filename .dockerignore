@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+.git
+.gitignore
+test
+phases
+support
+*.md
+.DS_Store
